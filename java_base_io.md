@@ -19,3 +19,19 @@ OutputStream:字节输出流
 读取内容的方法： void write(byte);一次写入一个字节的数据；
                 void write(bytes, 0, len) ;将字节数组中的数据从下标为0开始，写入len个；
 最后比较重要的就是：流使用完毕，一定要关闭流，释放资源；
+
+**字符流**
+Reader:字符输入流
+Writer:字符输出流
+这两个类是字节流的抽象父类，所有字节流的子类命名都遵循xxxReader xxxWriter;
+字符输入流常用的子类：FileReader
+构造器：  FileReader(String filePath)  FileReader(File filePath) 其中filePath必须是真实存在的文件路径，若不存在则抛出异常；
+读取内容的方法： int read();一次读取一个字符的数据，返回-1则说明读取完毕；
+                int read(chs) ;将数据读取到字符数组中，返回实际读到的字节数；
+                
+字符输出流常用的子类：FileWriter
+构造器：  FileWriter(String filePath)  FileWriter(File filePath) 其中filePath表示的文件若不存在则自动创建该文件；
+         FileWriter(File filePath, boolean append) ;append默认为false表示每次写入为覆盖，若true则表示每次写入为追加；
+读取内容的方法： void write(ch);一次写入一个字符的数据；
+                void write(chs, 0, len) ;将字符数组中的数据从下标为0开始，写入len个；
+最后比较重要的就是：流使用完毕，一定要关闭流，释放资源；
